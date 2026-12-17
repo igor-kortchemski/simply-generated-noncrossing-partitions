@@ -3,16 +3,17 @@
 [![CI](https://github.com/igor-kortchemski/simply-generated-noncrossing-partitions/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/simply-generated-noncrossing-partitions/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 The CI badge shows the build of the current `main` (strict build, the Challenge, and the axioms of
-the 31 theorems). The official Palomar preflight has not been run; the local verification is in the
-[report](FORMALIZATION_REPORT.md#verification).
+the 31 theorems). The local verification is in the [report](FORMALIZATION_REPORT.md#verification).
+The official check by [Palomar](https://github.com/PalomarRegistry), a registry of Lean
+formalizations, had not been run on 17 December 2026.
 
 Lean 4 and Mathlib formalization of *Simply generated non-crossing partitions* by Igor Kortchemski
 and Cyril Marzouk ([arXiv:1503.09174v1](https://arxiv.org/abs/1503.09174v1)), published in
 *Combinatorics, Probability and Computing* 26(4) (2017) 560–592,
-[doi:10.1017/S0963548317000050](https://doi.org/10.1017/S0963548317000050).
-**Every theorem, proposition, lemma and corollary of the paper, and Example 9, is stated in Lean and
-proved, four of them in corrected form. The proofs use only the axioms `propext`,
-`Classical.choice` and `Quot.sound`, with no `sorry` outside the Challenge.**
+[doi:10.1017/S0963548317000050](https://doi.org/10.1017/S0963548317000050). **Every theorem,
+proposition, lemma and corollary of the paper, and Example 9, is stated in Lean and proved, four of
+them (Proposition 5, Theorems 16 and 17, Corollary 18) in corrected form. The proofs use only the
+axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` outside the Challenge.**
 Links: [statements](Challenge.lean) · [correspondence record](FORMALIZATION_REPORT.md) ·
 [verification](#verify).
 
@@ -48,12 +49,16 @@ weights $\mu(k)/\mu(0)$ that define the law in Theorem 17 and Corollary 18; Theo
 clarified. See [Corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper).
 
 **Compared statements.** [Challenge.lean](Challenge.lean) states the results of the table,
-Example 9 and five of the added statements with Mathlib alone. It contains `theorem17`, which says that a limit exists and is the
+Example 9 and five of the added statements with Mathlib alone, so that they can be read without the
+rest of the project. A program, Lean's Comparator, checks that the theorems proved here are exactly
+these. The Challenge contains `theorem17`, which says that a limit exists and is the
 same for every offspring law of index $\alpha$, but not `theorem17_limit`, which identifies it with
 the stable lamination: that statement and those on trees and paths use definitions of
 random-trees-lean. They are proved here but not compared.
 
-Not formalized: Example 14, which is partly incorrect, and the unnumbered remarks.
+Not formalized: Example 14, which is partly incorrect, the unnumbered remarks (among them, in
+Section 3.1, the variance of $\pi$ and the uniqueness of the equivalent law of mean 1), and
+Section 5 (Extensions).
 
 ## Where to start
 
@@ -65,9 +70,9 @@ Not formalized: Example 14, which is partly incorrect, and the unnumbered remark
 - [Results/](SimplyGeneratedNoncrossingPartitions/Results): the statements, one file per result.
 - [Proofs/](SimplyGeneratedNoncrossingPartitions/Proofs): the proofs. Each file begins with a short
   description.
-- [random-trees-lean](https://github.com/igor-kortchemski/random-trees-lean) (v1.1.0, a Lake
-  dependency): plane trees, Galton–Watson laws, stable excursions and laminations. The report says
-  [what comes from it](FORMALIZATION_REPORT.md#proofs-and-their-relation-to-the-paper).
+- [random-trees-lean](https://github.com/igor-kortchemski/random-trees-lean) (v1.1.0, the Lake
+  dependency `bgw`): plane trees, Galton–Watson laws, stable excursions and laminations. The report
+  says [what comes from it](FORMALIZATION_REPORT.md#proofs-and-their-relation-to-the-paper).
 
 ## Verify
 
@@ -89,18 +94,19 @@ Do not run `lake update`. In VS Code, open the cloned folder itself. To compare 
 the Solution, run `python3 -I scripts/local_compare.py ../compare-out` from the clone; the output
 folder must lie outside the clone and be new or empty. The script checks that the declarations of
 [comparator.json](comparator.json) match and use only the permitted axioms, and replays the Solution
-in `leanchecker` and NanoDa. It runs without the sandbox of `lake comparator` and is not an official
-Palomar report. The [CI workflow](.github/workflows/lean_action_ci.yml) runs the builds above and
-checks the axioms of the 31 theorems; it does not run the comparison.
+in two kernel checkers shipped with Lean, `leanchecker` and NanoDa. It runs without the sandbox of
+`lake comparator` and is not an official Palomar report. The [CI
+workflow](.github/workflows/lean_action_ci.yml) runs the builds above and checks the axioms of the
+31 theorems; it does not run the comparison.
 
 ## How it was made
 
 The formalization was produced with AI coding agents under the direction of Igor Kortchemski, a
 coauthor of the paper. The statements were drafted, audited against the paper by independent agents
 of two model families, and approved by him before the proofs began; the main ones were also read
-back by agents that had not seen the paper. The kernel checked every proof against the frozen
-statements, and independent agents audited the main ones. No human line-by-line review of the
-proofs is claimed.
+back by agents that had not seen the paper. The statements did not change after that. The kernel
+checked every proof, and independent agents audited the main ones. No human line-by-line review of
+the proofs is claimed.
 
 ## License and citation
 
@@ -108,5 +114,6 @@ The Lean code and documentation are licensed under [Apache-2.0](LICENSE). The li
 the paper, which is not redistributed here. Author and maintainer of the formalization: Igor
 Kortchemski. To cite the mathematics, cite the paper; to cite this formalization, see
 [CITATION.cff](CITATION.cff) and give the commit used. Report problems or propose changes through
-the [issue tracker](https://github.com/igor-kortchemski/simply-generated-noncrossing-partitions/issues)
-or a pull request, keeping the pinned versions and the statements unchanged.
+the [issue
+tracker](https://github.com/igor-kortchemski/simply-generated-noncrossing-partitions/issues) or a
+pull request, keeping the pinned versions and the statements unchanged.

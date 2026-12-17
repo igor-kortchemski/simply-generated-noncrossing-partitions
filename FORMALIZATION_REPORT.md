@@ -5,8 +5,8 @@ Marzouk. Names are in the namespace `SimplyGeneratedNoncrossingPartitions`.
 
 ## Scope and versions
 
-- **Paper formalized:** arXiv:1503.09174v1, the only arXiv version. SHA-256 of the files read:
-  e-print `7190957ec3172b2ba55408aed07f49bec08b0822623ac36efc08bb85fbcbd3b3`, PDF
+- **Paper formalized:** arXiv:1503.09174v1, the only arXiv version on 7 December 2026. SHA-256 of
+  the files read: e-print `7190957ec3172b2ba55408aed07f49bec08b0822623ac36efc08bb85fbcbd3b3`, PDF
   `2b1dc3646a65bdce7c1778b4cfcd2645846958af0bdd839363d23decb4cae5a8`.
 - **Published version:** Combin. Probab. Comput. 26(4) (2017) 560–592,
   doi:10.1017/S0963548317000050. This report uses the arXiv numbering; the journal's is in the
@@ -14,7 +14,8 @@ Marzouk. Names are in the namespace `SimplyGeneratedNoncrossingPartitions`.
 - **In scope:** every theorem, proposition, lemma and corollary, including Theorems 10, 11 and 21,
   which the paper cites from Janson and Duquesne, and Example 9.
 - **Not formalized:** Example 14 (see [Corrections](#corrections-to-the-paper)), the unnumbered
-  remarks, the variance formula $\xi\Psi'(\xi)$ of Section 3.1, and Section 5 (Extensions).
+  remarks (among them, in Section 3.1, the variance formula $\xi\Psi'(\xi)$ and the uniqueness of
+  the equivalent law of mean 1), and Section 5 (Extensions).
 
 ## Result correspondence
 
@@ -56,15 +57,18 @@ Added statements:
 | `admissible_neBot`, `constrainedSizes_neBot` | yes | the law of the random partition is defined for infinitely many $n$, so the limits are not vacuous |
 | `treeAdmissible_neBot` | no | the same for trees |
 
-What Palomar or a local comparison checks about Theorem 17 is therefore the existence of a limit law
+The comparison also includes `isCompact_insert_chordUnion`, a fact used inside the definition
+`toCompact`: 18 declarations in all.
+
+What the comparison checks about Theorem 17 is therefore the existence of a limit law
 that depends only on $\alpha$. Its identification with the stable lamination, `theorem17_limit`, is
 proved in this repository and checked by the kernel, but is not compared with a statement written
 over Mathlib alone.
 
 ## Corrections to the paper
 
-An agent that had not reported them checked each error below against the source. All of them are
-also in the journal version, unless stated.
+Each error below was checked again, independently, against the source. All of them are also in the
+journal version, unless stated.
 
 **C1. Theorem 16, covariances.** With $m(A)=\sum_{r\in A}(r-1)\pi(r)$, the variance of $X_A$ is
 $\pi(A)(1-\pi(A))-m(A)^2/\sigma^2$, and for disjoint $A$, $B$ the covariance is
@@ -83,8 +87,8 @@ must be the oldest one, the closest to the root. With the youngest, the statemen
 $n=2$.
 
 **C4. Theorem 13 (clarification).** The limit is taken along the $n$ whose moment is nonzero: the
-odd moments of the semicircle law vanish. The paper's convention on sizes of positive weight implies
-it.
+odd moments of the semicircle law vanish. The paper implies it, since it only considers the $n$ for
+which the total weight of the non-crossing partitions of $[n]$ is positive.
 
 The following errors affect no formal statement:
 
@@ -92,8 +96,8 @@ The following errors affect no formal statement:
   the free cumulants are nonnegative; it fails for a law with support $\{-2,1\}$.
 - Proof of Theorem 15 (ii): $n-N_0$ must be $n+1-N_0$.
 - Example 14: in (i), the arcsine law has a negative free cumulant, so Theorems 2 and 13 do not
-  apply; in (ii), the equation is $\mathrm{csch}(z_*)(1-z_*)=1$; in (iii), the journal prints coth
-  for cot; in (iv), the cumulants are nonnegative only under more assumptions.
+  apply; in (ii), the equation is $\mathrm{csch}(z_*)(1-z_*)=1$; in (iii), correct in arXiv v1, the
+  journal prints coth for cot; in (iv), the cumulants are nonnegative only under more assumptions.
 - Remark (iii) after Theorem 15: the root must be excluded.
 - Section 4: for $\alpha=2$, the condition given for the domain of attraction is sufficient, not
   necessary.
@@ -131,12 +135,14 @@ None of the results that the paper cites is assumed. The proofs use
 [random-trees-lean](https://github.com/igor-kortchemski/random-trees-lean) for plane trees and their
 bijection with non-crossing partitions, conditioned Galton–Watson trees, local limit theorems,
 stable excursions, and stable laminations. That library already contains the convergence of simply
-generated non-crossing partitions to stable laminations. For Theorems 17 and 21 and Lemmas 22 and
-23, the work done here is mostly the passage from its results to the paper's statements.
+generated non-crossing partitions to stable laminations. For Propositions 6 and 7, Corollary 8,
+Theorems 17 and 21 and Lemmas 22 and 23, the work done here is mostly the passage from its results
+to the paper's statements.
 
 | Result | Proof here | Paper |
 | --- | --- | --- |
-| Propositions 4 to 7, 19, 20, Corollary 8 | combinatorial, on depth-first words | same ideas |
+| Propositions 4, 5, 19, 20 | combinatorial, on depth-first words, with the library's bijection between partitions and plane trees | same ideas |
+| Propositions 6, 7, Corollary 8 | from the library's bijections and weight identities | same ideas |
 | Theorem 10 | exponential marking of the degrees and Theorem 11; an exact identity for the root; a separate argument when $\rho=0$ | cited |
 | Theorem 11 | truncation of the weights and a local limit theorem | cited |
 | Proposition 12 | local limit theorem for critical trees, with the lattice span | singularity analysis |
@@ -158,16 +164,18 @@ A different Lean proof does not check the corresponding argument of the paper.
 - **Build and axioms.** On the development version, whose code is the same as here, the full build
   passes, and each of the 31 theorems depends only on `propext`, `Classical.choice` and
   `Quot.sound`.
-- **Comparison.** A local run of `scripts/local_compare.py` on the same code passed on 17 December
+- **Comparison.** Comparator is the program of the Lean toolchain that checks a Solution against a
+  Challenge. A local run of `scripts/local_compare.py` on the same code passed on 17 December
   2026. The 18 declarations of [comparator.json](comparator.json) and the constants they reach match
-  those of the Challenge, and the exported Solution was replayed without error by `leanchecker` and
-  NanoDa. This run was not sandboxed and is not an official Palomar report. The official Palomar
-  preflight has not been run.
+  those of the Challenge, and the exported Solution was replayed without error by two kernel
+  checkers, `leanchecker` and NanoDa. This run was not sandboxed and is not an official report of
+  [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, whose own check
+  had not been run on that date.
 - **Statements.** Independent agents of two model families audited the statements against the paper;
   the combinatorial ones (Propositions 4 to 7, 19 and 20, Corollary 8) were also tested on all
   non-crossing partitions of $[n]$ for $n\le6$ or $7$. The main ones were read back by agents that
   saw only the Lean text. The author approved all of them, corrections included, before the proofs
-  began. They were then frozen, and a check against that record passed after the last proof.
+  began. A comparison of the declarations after the last proof confirmed that none had changed.
 - **Proofs.** Independent agents audited, with no defect found, the proofs of Theorems 1, 2, 3, 10,
   11, 13, 15, 16 and 17 and Lemmas 22 and 23, and, partly by reading statements only, those of
   Propositions 4, 5 and 12, Example 9, Theorem 21, Corollary 18 and three added statements

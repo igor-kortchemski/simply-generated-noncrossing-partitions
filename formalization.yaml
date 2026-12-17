@@ -15,10 +15,11 @@ project:
     w(k) > 0 for some k >= 2), and a joint central limit theorem when the
     weights are equivalent to a probability law of mean 1 and finite variance
     (Theorem 16, with corrected covariances). Enumeration: the number of
-    partitions with block sizes in A (Proposition 12). Free probability: for a
+    partitions of {1, ..., n} with block sizes in A, as n tends to infinity
+    along the multiples of gcd(A) (Proposition 12). Free probability: for a
     compactly supported probability measure on the real line, not a Dirac mass,
     with nonnegative free cumulants, the maximum of the support (Theorem 2) and
-    the growth rate of the moments (Theorem 13). Geometry: for weights
+    the growth rate of the nonzero moments (Theorem 13). Geometry: for weights
     mu(k)/mu(0), with mu of mean 1, mu(0) + mu(1) < 1, and either finite
     variance (alpha = 2) or a regularly varying tail of index alpha in (1, 2],
     the partition, as a compact subset of the disk, converges in law to a limit
@@ -74,6 +75,7 @@ status:
     Lukasiewicz paths and stable excursions are proved but not compared: their
     statements use definitions of the random-trees library. Outside the scope
     are Example 14, which is partly incorrect, and the unnumbered remarks.
+  # The sorries of Challenge.lean are deliberate and are not counted here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -136,9 +138,9 @@ automation:
       tool_setup: >-
         Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements
         were drafted, audited against the paper by independent agents, and
-        approved by the author before proof work, then frozen. Every proof was
-        kernel-checked against the frozen statements, and independent agents
-        audited the main proofs.
+        approved by the author before proof work, and did not change afterwards.
+        The kernel checked every proof, and independent agents audited the main
+        proofs.
       prompting_notes: >-
         Formalize every numbered result of the paper, preserving hypotheses,
         quantifiers and boundary cases; when a printed statement or argument is
@@ -169,7 +171,8 @@ review:
     proofs of the main results; the others were checked by the kernel only. A
     local run of the Comparator tools (statement comparison, axiom check,
     leanchecker and NanoDa replay) passed. FORMALIZATION_REPORT.md gives the
-    details. The official Palomar preflight has not been run.
+    details. The official Palomar preflight had not been run
+    on 17 December 2026.
 alignment:
   namespace: SimplyGeneratedNoncrossingPartitions
   statements:
