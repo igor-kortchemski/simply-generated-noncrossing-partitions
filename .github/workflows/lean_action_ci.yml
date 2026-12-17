@@ -1,0 +1,67 @@
+name: Lean build and axiom check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+          tool-cache: false
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          build: 'true'
+          use-mathlib-cache: 'true'
+          test: 'false'
+          lint: 'false'
+      - name: Build the library and the Solution with warnings as errors
+        run: lake build --wfail SimplyGeneratedNoncrossingPartitions Solution
+      - name: Elaborate the Challenge (its sorries are deliberate holes)
+        run: lake build Challenge
+      - name: Check the axioms of the 31 theorems
+        run: |
+          set -euo pipefail
+          names="
+            theorem1 theorem2 theorem3 proposition4 proposition5 proposition6 proposition7 corollary8
+            example9 example9_multiples example9_odd theorem10 theorem11 proposition12 theorem13
+            theorem15 theorem16 theorem17 theorem17_limit corollary18 proposition19 proposition20
+            theorem21 lemma22 lemma23 admissible_neBot constrainedSizes_neBot treeAdmissible_neBot
+            existsUnique_isParameter existsUnique_isFreeCumulantSequence moment_eq_sum_freeCumulants
+            "
+          {
+            echo 'import SimplyGeneratedNoncrossingPartitions'
+            for n in $names; do echo "#print axioms SimplyGeneratedNoncrossingPartitions.$n"; done
+          } > "$RUNNER_TEMP/Axioms.lean"
+          lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 -I - "$RUNNER_TEMP/axioms.log" 31 <<'EOF'
+          import re
+          import sys
+
+          text = open(sys.argv[1], encoding="utf-8").read()
+          expected = int(sys.argv[2])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = [n for n, axs in found if not {a.strip() for a in axs.split(",") if a.strip()} <= allowed]
+          if bad or len(found) != expected:
+              sys.exit(f"axiom check failed: {len(found)} of {expected} declarations reported; outside {sorted(allowed)}: {bad}")
+          print(f"{expected} declarations use only {sorted(allowed)}")
+          EOF
+
+# This workflow builds and checks axioms; it is not a Comparator run or a Palomar preflight.

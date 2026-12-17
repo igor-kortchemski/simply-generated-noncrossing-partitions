@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Simply generated non-crossing partitions: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/simply-generated-noncrossing-partitions
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - non-crossing partitions
+  - simply generated trees
+  - free probability
+  - geodesic laminations
+abstract: >-
+  Lean 4 formalization of "Simply generated non-crossing partitions" by Igor
+  Kortchemski and Cyril Marzouk (arXiv:1503.09174v1). Every theorem,
+  proposition, lemma and corollary of the paper, and Example 9, is stated and
+  proved, with the corrections that the report records. The main results
+  describe the block sizes of random non-crossing partitions (Theorems 1, 15
+  and 16), the maximum of the support of a measure with nonnegative free
+  cumulants (Theorem 2), the length of the longest chord (Theorem 3) and the
+  convergence to stable laminations (Theorem 17). The proofs use only the
+  axioms propext, Classical.choice and Quot.sound. Produced with AI assistance;
+  the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "Simply generated non-crossing partitions"
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+      - family-names: Marzouk
+        given-names: Cyril
+    journal: Combinatorics, Probability and Computing
+    volume: 26
+    issue: "4"
+    year: 2017
+    start: 560
+    end: 592
+    doi: 10.1017/S0963548317000050
+    url: https://doi.org/10.1017/S0963548317000050

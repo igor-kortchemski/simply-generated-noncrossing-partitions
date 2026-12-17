@@ -1,0 +1,292 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: "Simply generated non-crossing partitions"
+  description: >-
+    Lean 4 formalization of the theorems, propositions, lemmas and corollaries
+    of arXiv:1503.09174v1, "Simply generated non-crossing partitions" by Igor
+    Kortchemski and Cyril Marzouk, and of its Example 9. A non-crossing
+    partition of {1, ..., n} is drawn with probability proportional to the
+    product of the weights of its block sizes. The results compared with a
+    Mathlib-only statement file are the following. Block sizes: the limits of
+    the size of the block of 1, of the size of a uniform block and of the
+    numbers of blocks over n (Theorem 1 for uniform partitions with block sizes
+    in a nonempty set A different from {1}; Theorem 15 for weights with
+    w(k) > 0 for some k >= 2), and a joint central limit theorem when the
+    weights are equivalent to a probability law of mean 1 and finite variance
+    (Theorem 16, with corrected covariances). Enumeration: the number of
+    partitions with block sizes in A (Proposition 12). Free probability: for a
+    compactly supported probability measure on the real line, not a Dirac mass,
+    with nonnegative free cumulants, the maximum of the support (Theorem 2) and
+    the growth rate of the moments (Theorem 13). Geometry: for weights
+    mu(k)/mu(0), with mu of mean 1, mu(0) + mu(1) < 1, and either finite
+    variance (alpha = 2) or a regularly varying tail of index alpha in (1, 2],
+    the partition, as a compact subset of the disk, converges in law to a limit
+    that depends only on alpha (Theorem 17), and so does the length of its
+    longest chord (Corollary 18), with an explicit density for uniform
+    partitions with block sizes in A (Theorem 3). The repository also proves,
+    outside the comparison, that the limit in Theorem 17 is the stable
+    lamination, and the results on plane trees and Lukasiewicz paths.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60C05, 60J80, 05A18, 46L54, 05C05, 60F17]
+sources:
+  - title: "Simply generated non-crossing partitions"
+    authors: [Igor Kortchemski, Cyril Marzouk]
+    id: arXiv:1503.09174v1
+    type: paper
+    location: https://arxiv.org/abs/1503.09174v1
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published in Combinatorics, Probability and Computing 26(4) (2017)
+      560-592, doi:10.1017/S0963548317000050. The formalization follows arXiv
+      v1; FORMALIZATION_REPORT.md gives the journal's numbering and the
+      corrections. The paper is not redistributed in this repository and is
+      not covered by the code license.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f.
+      It provides plane trees, conditioned Galton-Watson trees, local limit
+      theorems, stable excursions and laminations, and already contains the
+      convergence of simply generated non-crossing partitions to stable
+      laminations, from which Theorems 17 and 21 are deduced here. The Challenge
+      does not use it.
+status:
+  scope: >-
+    The repository proves 31 theorems: the 21 theorems, propositions, lemmas and
+    corollaries of arXiv:1503.09174v1 and its Example 9, including Theorems 10
+    and 11 (Janson) and 21 (Duquesne), which the paper cites; the
+    identification of the limit in Theorem 17; and six added statements. The
+    compared targets, listed in comparator.json and restated in Challenge.lean
+    with Mathlib imports only, are Theorems 1, 2, 3, 13, 15, 16 and 17,
+    Proposition 12, Corollary 18, Example 9, five of the added statements, and
+    one fact used inside a definition. For Theorem 17 the comparison covers the
+    existence of the limit, not its identification. The results on plane trees,
+    Lukasiewicz paths and stable excursions are proved but not compared: their
+    statements use definitions of the random-trees library. Outside the scope
+    are Example 14, which is partly incorrect, and the unnumbered remarks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SimplyGeneratedNoncrossingPartitions.theorem1
+      file: SimplyGeneratedNoncrossingPartitions/Results/Theorem1.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.theorem2
+      file: SimplyGeneratedNoncrossingPartitions/Results/Theorem2.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.theorem3
+      file: SimplyGeneratedNoncrossingPartitions/Results/Theorem3.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.example9
+      file: SimplyGeneratedNoncrossingPartitions/Results/Example9.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.example9_multiples
+      file: SimplyGeneratedNoncrossingPartitions/Results/Example9.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.example9_odd
+      file: SimplyGeneratedNoncrossingPartitions/Results/Example9.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.proposition12
+      file: SimplyGeneratedNoncrossingPartitions/Results/Proposition12.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.theorem13
+      file: SimplyGeneratedNoncrossingPartitions/Results/Theorem13.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.theorem15
+      file: SimplyGeneratedNoncrossingPartitions/Results/Theorem15.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.theorem16
+      file: SimplyGeneratedNoncrossingPartitions/Results/Theorem16.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.theorem17
+      file: SimplyGeneratedNoncrossingPartitions/Results/Theorem17.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.corollary18
+      file: SimplyGeneratedNoncrossingPartitions/Results/Corollary18.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.existsUnique_isParameter
+      file: SimplyGeneratedNoncrossingPartitions/Results/Parameter.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.existsUnique_isFreeCumulantSequence
+      file: SimplyGeneratedNoncrossingPartitions/Results/FreeCumulants.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.moment_eq_sum_freeCumulants
+      file: SimplyGeneratedNoncrossingPartitions/Results/MomentFormula.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.admissible_neBot
+      file: SimplyGeneratedNoncrossingPartitions/Results/Admissible.lean
+      comparator_config: comparator.json
+    - declaration: SimplyGeneratedNoncrossingPartitions.constrainedSizes_neBot
+      file: SimplyGeneratedNoncrossingPartitions/Results/Admissible.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents with a coordinating agent
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements
+        were drafted, audited against the paper by independent agents, and
+        approved by the author before proof work, then frozen. Every proof was
+        kernel-checked against the frozen statements, and independent agents
+        audited the main proofs.
+      prompting_notes: >-
+        Formalize every numbered result of the paper, preserving hypotheses,
+        quantifiers and boundary cases; when a printed statement or argument is
+        faulty, record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Four statements are corrected, as FORMALIZATION_REPORT.md records: the
+    covariances of Theorem 16; the weights mu(k)/mu(0), instead of mu(k), in
+    Theorem 17 and Corollary 18; and the oldest, instead of the youngest,
+    ancestor in the transformation of Proposition 5. The limit in Theorem 13 is
+    taken along the n whose moment is nonzero. Form choices: limits are along
+    the sizes for which the law is defined; the domain of attraction is given by
+    the paper's condition, which for alpha = 2 is sufficient but not necessary;
+    free cumulants are defined by the R-transform; Lemmas 22 and 23 are stated
+    for almost every path and every subsequential limit. Some proof routes
+    differ from the paper's, as the report explains.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  notes: >-
+    The statements had independent agent audits against the paper, by agents of
+    two model families, and blind read-backs of the main ones, then the author's
+    approval before the proofs. Agents other than their authors audited the
+    proofs of the main results; the others were checked by the kernel only. A
+    local run of the Comparator tools (statement comparison, axiom check,
+    leanchecker and NanoDa replay) passed. FORMALIZATION_REPORT.md gives the
+    details. The official Palomar preflight has not been run.
+alignment:
+  namespace: SimplyGeneratedNoncrossingPartitions
+  statements:
+    - source: 'Theorem 1'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem1
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem1
+      status: proved
+      note: 'Block sizes of uniform partitions with block sizes in A; compared'
+    - source: 'Theorem 2'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem2
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem2
+      status: proved
+      note: 'Maximum of the support from the R-transform; compared'
+    - source: 'Theorem 3'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem3
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem3
+      status: proved
+      note: 'Limit density of the longest chord; compared'
+    - source: 'Proposition 4'
+      lean: SimplyGeneratedNoncrossingPartitions.proposition4
+      module: SimplyGeneratedNoncrossingPartitions.Results.Proposition4
+      status: proved
+      note: 'A partition is recovered from each of its two plane trees'
+    - source: 'Proposition 5'
+      lean: SimplyGeneratedNoncrossingPartitions.proposition5
+      module: SimplyGeneratedNoncrossingPartitions.Results.Proposition5
+      status: proved
+      note: 'Corrected: the oldest ancestor in the definition of the transformation'
+    - source: 'Proposition 6'
+      lean: SimplyGeneratedNoncrossingPartitions.proposition6
+      module: SimplyGeneratedNoncrossingPartitions.Results.Proposition6
+      status: proved
+      note: 'The partition as a simply generated tree'
+    - source: 'Proposition 7'
+      lean: SimplyGeneratedNoncrossingPartitions.proposition7
+      module: SimplyGeneratedNoncrossingPartitions.Results.Proposition7
+      status: proved
+      note: 'The dual tree as a two-type simply generated tree'
+    - source: 'Corollary 8'
+      lean: SimplyGeneratedNoncrossingPartitions.corollary8
+      module: SimplyGeneratedNoncrossingPartitions.Results.Corollary8
+      status: proved
+      note: 'The Janson-Stefansson bijection maps two-type to one-type simply generated trees'
+    - source: 'Example 9'
+      lean: SimplyGeneratedNoncrossingPartitions.example9, SimplyGeneratedNoncrossingPartitions.example9_multiples, SimplyGeneratedNoncrossingPartitions.example9_odd
+      module: SimplyGeneratedNoncrossingPartitions.Results.Example9
+      status: proved
+      note: 'Parameter and law of the weights of a set A, with the two explicit cases; compared'
+    - source: 'Theorem 10'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem10
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem10
+      status: proved
+      note: 'Root degree and degree proportions of simply generated trees (Janson), proved here'
+    - source: 'Theorem 11'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem11
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem11
+      status: proved
+      note: 'Growth rate of the tree partition function (Janson), proved here'
+    - source: 'Proposition 12'
+      lean: SimplyGeneratedNoncrossingPartitions.proposition12
+      module: SimplyGeneratedNoncrossingPartitions.Results.Proposition12
+      status: proved
+      note: 'Asymptotic number of partitions with block sizes in A; compared'
+    - source: 'Theorem 13'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem13
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem13
+      status: proved
+      note: 'Growth rate of the moments, along the n with nonzero moment; compared'
+    - source: 'Theorem 15'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem15
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem15
+      status: proved
+      note: 'Block sizes for general weights; compared'
+    - source: 'Theorem 16'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem16
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem16
+      status: proved
+      note: 'Corrected covariances; compared'
+    - source: 'Theorem 17'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem17
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem17
+      status: proved
+      note: 'Existence of the limit, the same for every offspring law of index alpha; corrected weights mu(k)/mu(0); compared'
+    - source: 'Theorem 17, limit'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem17_limit
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem17Limit
+      status: proved
+      note: 'Identification of the limit with the stable lamination; proved, not compared'
+    - source: 'Corollary 18'
+      lean: SimplyGeneratedNoncrossingPartitions.corollary18
+      module: SimplyGeneratedNoncrossingPartitions.Results.Corollary18
+      status: proved
+      note: 'Longest chord; corrected weights mu(k)/mu(0); compared'
+    - source: 'Proposition 19'
+      lean: SimplyGeneratedNoncrossingPartitions.proposition19
+      module: SimplyGeneratedNoncrossingPartitions.Results.Proposition19
+      status: proved
+      note: 'Children of a vertex on the Lukasiewicz path'
+    - source: 'Proposition 20'
+      lean: SimplyGeneratedNoncrossingPartitions.proposition20
+      module: SimplyGeneratedNoncrossingPartitions.Results.Proposition20
+      status: proved
+      note: 'The partition from the Lukasiewicz path'
+    - source: 'Theorem 21'
+      lean: SimplyGeneratedNoncrossingPartitions.theorem21
+      module: SimplyGeneratedNoncrossingPartitions.Results.Theorem21
+      status: proved
+      note: 'Convergence of the Lukasiewicz path (Duquesne), from the random-trees library'
+    - source: 'Lemma 22'
+      lean: SimplyGeneratedNoncrossingPartitions.lemma22
+      module: SimplyGeneratedNoncrossingPartitions.Results.Lemma22
+      status: proved
+      note: 'Pathwise form, for every subsequential limit'
+    - source: 'Lemma 23'
+      lean: SimplyGeneratedNoncrossingPartitions.lemma23
+      module: SimplyGeneratedNoncrossingPartitions.Results.Lemma23
+      status: proved
+      note: 'Pathwise form, for every subsequential limit'
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.

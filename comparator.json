@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SimplyGeneratedNoncrossingPartitions.admissible_neBot",
+    "SimplyGeneratedNoncrossingPartitions.constrainedSizes_neBot",
+    "SimplyGeneratedNoncrossingPartitions.existsUnique_isParameter",
+    "SimplyGeneratedNoncrossingPartitions.theorem1",
+    "SimplyGeneratedNoncrossingPartitions.example9",
+    "SimplyGeneratedNoncrossingPartitions.example9_multiples",
+    "SimplyGeneratedNoncrossingPartitions.example9_odd",
+    "SimplyGeneratedNoncrossingPartitions.proposition12",
+    "SimplyGeneratedNoncrossingPartitions.existsUnique_isFreeCumulantSequence",
+    "SimplyGeneratedNoncrossingPartitions.moment_eq_sum_freeCumulants",
+    "SimplyGeneratedNoncrossingPartitions.theorem2",
+    "SimplyGeneratedNoncrossingPartitions.theorem13",
+    "SimplyGeneratedNoncrossingPartitions.theorem15",
+    "SimplyGeneratedNoncrossingPartitions.theorem16",
+    "SimplyGeneratedNoncrossingPartitions.theorem17",
+    "SimplyGeneratedNoncrossingPartitions.corollary18",
+    "SimplyGeneratedNoncrossingPartitions.theorem3",
+    "SimplyGeneratedNoncrossingPartitions.isCompact_insert_chordUnion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
