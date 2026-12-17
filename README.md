@@ -4,8 +4,10 @@
 
 The CI badge shows the build of the current `main` (strict build, the Challenge, and the axioms of
 the 31 theorems). The local verification is in the [report](FORMALIZATION_REPORT.md#verification).
-The official check by [Palomar](https://github.com/PalomarRegistry), a registry of Lean
-formalizations, had not been run on 17 December 2026.
+The full mechanical preflight of [Palomar](https://github.com/PalomarRegistry), a registry of Lean
+formalizations, [passed on commit `42d94ef`](https://github.com/igor-kortchemski/simply-generated-noncrossing-partitions/actions/runs/50127825798)
+on 17 December 2026; later commits change documentation only. The maintainer ran it with Palomar's
+public workflow; it is not a submission, nor Palomar's own verification.
 
 Lean 4 and Mathlib formalization of *Simply generated non-crossing partitions* by Igor Kortchemski
 and Cyril Marzouk ([arXiv:1503.09174v1](https://arxiv.org/abs/1503.09174v1)), published in
@@ -95,7 +97,7 @@ the Solution, run `python3 -I scripts/local_compare.py ../compare-out` from the 
 folder must lie outside the clone and be new or empty. The script checks that the declarations of
 [comparator.json](comparator.json) match and use only the permitted axioms, and replays the Solution
 in two kernel checkers shipped with Lean, `leanchecker` and NanoDa. It runs without the sandbox of
-`lake comparator` and is not an official Palomar report. The [CI
+`lake comparator` and is not the Palomar preflight. The [CI
 workflow](.github/workflows/lean_action_ci.yml) runs the builds above and checks the axioms of the
 31 theorems; it does not run the comparison.
 

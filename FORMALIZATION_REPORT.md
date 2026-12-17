@@ -161,9 +161,10 @@ A different Lean proof does not check the corresponding argument of the paper.
 
 - **Pins:** Lean 4.35.0; Mathlib v4.35.0, commit `56a005855ea17e0b0958f73ec801ae140b0a1679`;
   random-trees-lean v1.1.0, commit `099711584b85c3fbd80ed0601fe9f370fe074f5f`.
-- **Checked revision.** The checks below were run on 17 December 2026 in a fresh clone of this
-  repository, with random-trees-lean built from source, on its first commit `c493db6` or the next
-  one. Later commits change documentation only.
+- **Checked revisions.** The local checks below were run on 17 December 2026 in a fresh clone of
+  this repository, with random-trees-lean built from source, on its first commit `c493db6` or the
+  next one, `c4ce7a5`. The CI and the Palomar preflight ran the same day on `42d94ef`. All commits
+  after `c493db6` change documentation only.
 - **Build and axioms.** The commands of the README pass, with warnings as errors for the library and
   the Solution. Each of the 31 theorems depends on no axiom other than `propext`,
   `Classical.choice` and `Quot.sound`.
@@ -171,9 +172,17 @@ A different Lean proof does not check the corresponding argument of the paper.
   Challenge. `lake comparator`, in its sandbox, accepts the Solution: the 18 declarations of
   [comparator.json](comparator.json) have the statements of the Challenge, use only the permitted
   axioms, and are accepted by Lean's kernel. `scripts/local_compare.py` also passes, with a replay of
-  the exported Solution by `leanchecker` and by NanoDa, an independent checker. These are local runs,
-  not an official report of [Palomar](https://github.com/PalomarRegistry), a registry of Lean
-  formalizations, whose own check had not been run on that date.
+  the exported Solution by `leanchecker` and by NanoDa, an independent checker. These are local runs.
+- **CI.** The [run on `42d94ef`](https://github.com/igor-kortchemski/simply-generated-noncrossing-partitions/actions/runs/50127591258)
+  passed: strict build of the library and the Solution, the Challenge, and the axioms of the 31
+  theorems.
+- **Palomar preflight.** The full mechanical preflight of
+  [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations,
+  [passed on `42d94ef`](https://github.com/igor-kortchemski/simply-generated-noncrossing-partitions/actions/runs/50127825798)
+  (pipeline commit `371b10270cd842146ac1d535cfa756092da526ff`). It rebuilt the Solution in a
+  sandbox; `lake comparator` accepted the 18 declarations with Lean's kernel, and the independent
+  checkers con-ron and NanoDa accepted the exported Solution. The maintainer ran it with Palomar's
+  public workflow: it is distinct from Palomar's own verification of a submitted commit.
 - **Statements.** Independent agents of two model families audited the statements against the paper;
   the combinatorial ones (Propositions 4 to 7, 19 and 20, Corollary 8) were also tested on all
   non-crossing partitions of $[n]$ for $n\le6$ or $7$. The main ones were read back by agents that
