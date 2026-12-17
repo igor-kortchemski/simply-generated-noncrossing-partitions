@@ -168,9 +168,10 @@ review:
     The statements had independent agent audits against the paper, by agents of
     two model families, and blind read-backs of the main ones, then the author's
     approval before the proofs. Agents other than their authors audited the
-    proofs of the main results; the others were checked by the kernel only. A
-    local run of the Comparator tools (statement comparison, axiom check,
-    leanchecker and NanoDa replay) passed. FORMALIZATION_REPORT.md gives the
+    proofs of the main results; the others were checked by the kernel only. In
+    a fresh clone, on 17 December 2026, the strict build, the axiom check, a
+    sandboxed local run of lake comparator, and replays by leanchecker and
+    NanoDa passed. FORMALIZATION_REPORT.md gives the
     details. The official Palomar preflight had not been run
     on 17 December 2026.
 alignment:

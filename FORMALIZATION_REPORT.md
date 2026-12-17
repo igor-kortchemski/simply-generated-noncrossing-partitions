@@ -161,16 +161,19 @@ A different Lean proof does not check the corresponding argument of the paper.
 
 - **Pins:** Lean 4.35.0; Mathlib v4.35.0, commit `56a005855ea17e0b0958f73ec801ae140b0a1679`;
   random-trees-lean v1.1.0, commit `099711584b85c3fbd80ed0601fe9f370fe074f5f`.
-- **Build and axioms.** On the development version, whose code is the same as here, the full build
-  passes, and each of the 31 theorems depends only on `propext`, `Classical.choice` and
-  `Quot.sound`.
+- **Checked revision.** The checks below were run on 17 December 2026 in a fresh clone of this
+  repository, with random-trees-lean built from source, on its first commit `c493db6` or the next
+  one. Later commits change documentation only.
+- **Build and axioms.** The commands of the README pass, with warnings as errors for the library and
+  the Solution. Each of the 31 theorems depends on no axiom other than `propext`,
+  `Classical.choice` and `Quot.sound`.
 - **Comparison.** Comparator is the program of the Lean toolchain that checks a Solution against a
-  Challenge. A local run of `scripts/local_compare.py` on the same code passed on 17 December
-  2026. The 18 declarations of [comparator.json](comparator.json) and the constants they reach match
-  those of the Challenge, and the exported Solution was replayed without error by two kernel
-  checkers, `leanchecker` and NanoDa. This run was not sandboxed and is not an official report of
-  [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, whose own check
-  had not been run on that date.
+  Challenge. `lake comparator`, in its sandbox, accepts the Solution: the 18 declarations of
+  [comparator.json](comparator.json) have the statements of the Challenge, use only the permitted
+  axioms, and are accepted by Lean's kernel. `scripts/local_compare.py` also passes, with a replay of
+  the exported Solution by `leanchecker` and by NanoDa, an independent checker. These are local runs,
+  not an official report of [Palomar](https://github.com/PalomarRegistry), a registry of Lean
+  formalizations, whose own check had not been run on that date.
 - **Statements.** Independent agents of two model families audited the statements against the paper;
   the combinatorial ones (Propositions 4 to 7, 19 and 20, Corollary 8) were also tested on all
   non-crossing partitions of $[n]$ for $n\le6$ or $7$. The main ones were read back by agents that
